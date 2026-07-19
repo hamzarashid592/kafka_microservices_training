@@ -1,0 +1,57 @@
+### Maven build output ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### Local JDK you downloaded into the project (don't commit a whole JDK) ###
+jdk-17/
+jdk-*/
+
+### Compiled class files (in case anything builds outside target/) ###
+*.class
+
+### Logs ###
+*.log
+logs/
+
+### IDE - VS Code ###
+# Keep settings.json since it's shared workspace config (JDK path etc.),
+# but ignore user-specific / generated VS Code files.
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.history/
+
+### IDE - IntelliJ (in case you switch later) ###
+.idea/
+*.iml
+*.iws
+out/
+
+### IDE - Eclipse / STS ###
+.apt_generated/
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+bin/
+
+### OS files ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Docker ###
+# Local volume data if Kafka ever bind-mounts to a folder instead of a named volume
+kafka-data/
+zk-data/
+
+### Environment / secrets (none in this lab, but good habit) ###
+.env
+*.env.local
+
+### H2 database files (if switched from in-memory to file-based) ###
+*.db
+*.mv.db
+*.trace.db

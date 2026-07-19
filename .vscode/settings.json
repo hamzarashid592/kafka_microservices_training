@@ -1,0 +1,39 @@
+{
+  // ============================================================
+  // IMPORTANT: Update the JDK path below to match where you placed
+  // your downloaded JDK 17 inside this project folder, e.g.:
+  //   "./jdk-17"          if you extracted it directly here
+  //   "./tools/jdk-17.0.x"
+  // Use the FULL absolute path if relative paths cause issues on Windows.
+  // ============================================================
+
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "${workspaceFolder}/jdk-17",
+      "default": true
+    }
+  ],
+
+  // Make sure the Java language server itself boots with JDK 17, not your system JDK 8
+"java.jdt.ls.java.home": "D:\\sharpening_the_saw\\kafka-microservices-lab\\jdk-17",
+
+  // Point the Maven extension (if installed) at the wrapper instead of a global mvn install
+  "maven.executable.preferMavenWrapper": true,
+
+  // Ensure any integrated terminal you open in this workspace has JAVA_HOME set correctly,
+  // so `./mvnw` and `java` commands pick up JDK 17 instead of the system JDK 8.
+  // Adjust the path to match your actual JDK 17 folder name.
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "${workspaceFolder}\\jdk-17",
+    "PATH": "${workspaceFolder}\\jdk-17\\bin;${env:PATH}"
+  },
+  "terminal.integrated.env.osx": {
+    "JAVA_HOME": "${workspaceFolder}/jdk-17",
+    "PATH": "${workspaceFolder}/jdk-17/bin:${env:PATH}"
+  },
+  "terminal.integrated.env.linux": {
+    "JAVA_HOME": "${workspaceFolder}/jdk-17",
+    "PATH": "${workspaceFolder}/jdk-17/bin:${env:PATH}"
+  }
+}

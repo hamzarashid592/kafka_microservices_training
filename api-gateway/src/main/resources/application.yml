@@ -1,0 +1,31 @@
+# ============================================================
+#  API Gateway — the single entry point for all client requests.
+# ============================================================
+# INTERVIEW NOTE: an API Gateway typically handles:
+#   - Routing to backend services (below)
+#   - Cross-cutting concerns: auth, rate limiting, CORS, request/response logging
+#   - Aggregation (composing multiple downstream calls)
+#   - Protocol translation (e.g. REST <-> gRPC)
+#
+# Alternatives you should know:
+#   - Netflix Zuul (older, blocking)
+#   - Spring Cloud Gateway (reactive, current standard in Spring ecosystem)
+#   - Kong, AWS API Gateway, Nginx (infra-level)
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: order-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/orders/**
+        - id: inventory-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/inventory/**
+
+server:
+  port: 8090
